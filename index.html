@@ -46,7 +46,14 @@ h2 span{font-size:12px;font-weight:400;color:var(--muted)}
   transition:background-color .15s ease;
 }
 .action:hover{background:var(--btn-hover);text-decoration:none}
-.action:focus-visible,.title a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.action:focus-visible,.title a:focus-visible,.url-line a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.url-line{margin:10px 0 0;color:var(--muted)}
+.url-line a{color:var(--link);text-decoration:none;word-break:break-all}
+.url-line a:hover{text-decoration:underline}
+.about p{margin:0 0 10px}
+.about ul{margin:0;padding-left:20px}
+.about li{margin:6px 0}
+.about strong{font-weight:600}
 .note{margin-top:16px;color:var(--muted);font-size:13px}
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
 footer a{color:var(--link);text-decoration:none}
@@ -64,7 +71,22 @@ footer a:hover{text-decoration:underline}
   <header>
     <h1>UI 规范库</h1>
     <p>各类 UI 风格与组件的规范演示页，单文件、可直接打开查看。</p>
+    <p class="url-line">在线地址：<a href="https://junlifun.github.io/sketch-ui-spec/">https://junlifun.github.io/sketch-ui-spec/</a></p>
   </header>
+
+  <hr>
+
+  <h2>项目说明</h2>
+  <div class="about">
+    <p>这是一个面向设计师、前端与 AI 的 UI 规范演示集，把一套界面的视觉变量、组件状态、交互规则与动效标准整理成可直接阅读和复用的参考文档。把对应页面发给团队或 AI，就能对齐组件外观与交互实现，减少反复沟通。</p>
+    <ul>
+      <li><strong>单文件交付</strong>：每套规范都是独立的 HTML 文件，零外部依赖（无 CDN、无字体文件、无图标库），双击即可离线打开。</li>
+      <li><strong>内容构成</strong>：包含设计变量、组件状态矩阵、交互动效演示、可一键复制的 CSS 包，以及带组件索引、Do / Don't、交互契约与验收清单的交接手册。</li>
+      <li><strong>怎么使用</strong>：点开下方规范页查看组件与动效；交给团队或 AI 复刻时直接发送对应单文件；需要样式时从页面内复制 CSS 包。</li>
+      <li><strong>持续扩充</strong>：目前收录手绘可爱风与明日方舟系两套规范，后续会按目录继续增加其他风格演示页，历史链接保持不变。</li>
+      <li><strong>协议与声明</strong>：采用 MIT 协议，可自由使用、修改与二次分发；明日方舟系为非官方爱好者风格整理，不含官方素材。</li>
+    </ul>
+  </div>
 
   <hr>
 
