@@ -54,6 +54,7 @@ h2 span{font-size:12px;font-weight:400;color:var(--muted)}
 .about ul{margin:0;padding-left:20px}
 .about li{margin:6px 0}
 .about strong{font-weight:600}
+.about code{padding:1px 4px;border-radius:4px;background:var(--hover);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
 .note{margin-top:16px;color:var(--muted);font-size:13px}
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
 footer a{color:var(--link);text-decoration:none}
@@ -70,7 +71,7 @@ footer a:hover{text-decoration:underline}
 <div class="wrap">
   <header>
     <h1>UI 规范库</h1>
-    <p>各类 UI 风格与组件的规范演示页，单文件、可直接打开查看。</p>
+    <p>自己留着翻看的 UI 风格与组件参考，单文件、随时打开。</p>
     <p class="url-line">在线地址：<a href="https://junlifun.github.io/sketch-ui-spec/">https://junlifun.github.io/sketch-ui-spec/</a></p>
   </header>
 
@@ -78,19 +79,19 @@ footer a:hover{text-decoration:underline}
 
   <h2>项目说明</h2>
   <div class="about">
-    <p>这是一个面向设计师、前端与 AI 的 UI 规范演示集，把一套界面的视觉变量、组件状态、交互规则与动效标准整理成可直接阅读和复用的参考文档。把对应页面发给团队或 AI，就能对齐组件外观与交互实现，减少反复沟通。</p>
+    <p>这是给自己整理的一份个人 UI 风格参考库。平时看到喜欢的界面风格、组件和动效，就整理成一份能直接打开的页面存进来，以后自己做东西时翻一翻，不用每次从头想。</p>
     <ul>
-      <li><strong>单文件交付</strong>：每套规范都是独立的 HTML 文件，零外部依赖（无 CDN、无字体文件、无图标库），双击即可离线打开。</li>
-      <li><strong>内容构成</strong>：包含设计变量、组件状态矩阵、交互动效演示、可一键复制的 CSS 包，以及带组件索引、Do / Don't、交互契约与验收清单的交接手册。</li>
-      <li><strong>怎么使用</strong>：点开下方规范页查看组件与动效；交给团队或 AI 复刻时直接发送对应单文件；需要样式时从页面内复制 CSS 包。</li>
-      <li><strong>持续扩充</strong>：目前收录手绘可爱风与明日方舟系两套规范，后续会按目录继续增加其他风格演示页，历史链接保持不变。</li>
-      <li><strong>协议与声明</strong>：采用 MIT 协议，可自由使用、修改与二次分发；明日方舟系为非官方爱好者风格整理，不含官方素材。</li>
+      <li><strong>单文件保存</strong>：每套风格存成一个独立的 HTML 文件，不依赖 CDN、字体或图标库，断网也能打开，换电脑直接拷走。</li>
+      <li><strong>里面有什么</strong>：配色与变量、组件的样子和状态、动效演示、可以一键复制的 CSS，以及按组件列好的速查索引，想查某个控件怎么做时直接翻。</li>
+      <li><strong>怎么用</strong>：点开下面的规范看效果；需要某段样式时直接复制页面里的 CSS；想加新风格就往 <code>demos/</code> 里放一份，老链接保持不变。</li>
+      <li><strong>目前收录</strong>：手绘可爱风和明日方舟系两套，后面想到别的风格再慢慢往里加。</li>
+      <li><strong>备注</strong>：MIT 协议，自己随便改；明日方舟系只是个人风格整理，不含官方素材。</li>
     </ul>
   </div>
 
   <hr>
 
-  <h2>已发布规范 <span>共 2 套</span></h2>
+  <h2>已收录风格 <span>共 2 套</span></h2>
   <div class="list">
     <article class="item">
       <a class="thumb" href="demos/handdrawn-cute/index.html" aria-label="查看手绘可爱风 UI 规范">
@@ -116,7 +117,7 @@ footer a:hover{text-decoration:underline}
     </article>
   </div>
 
-  <p class="note">更多 UI 规范演示页会陆续添加到此列表。</p>
+  <p class="note">以后收藏了新的风格，会慢慢加到这个列表里。</p>
 
   <footer>
     仓库：<a href="https://github.com/junlifun/sketch-ui-spec">junlifun/sketch-ui-spec</a> ·
