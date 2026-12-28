@@ -1,190 +1,94 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>手绘 UI 规范库 · Sketch UI Spec</title>
+<title>UI 规范库</title>
 <style>
 :root{
-  --bg:#fffaf0; --card:#fffdf7; --ink:#2c2620; --sub:#6b6055; --muted:#978a7c;
-  --line:#2c2620; --brand:#7c6ce0; --brand-2:#b8aef5; --brand-soft:#ece8ff; --brand-on:#fff;
-  --amber:#ffc857; --amber-soft:#fff3d1; --green:#79c99e; --green-soft:#e3f7ec;
-  --pink:#f3a6c8; --pink-soft:#ffe8f2; --danger:#e8777a;
-  --shadow:4px 5px 0 rgba(44,38,32,.16); --shadow-h:7px 9px 0 rgba(124,108,224,.28);
-  --ease:cubic-bezier(.34,1.56,.64,1);
-}
-:root[data-theme="dark"]{
-  --bg:#1b1920; --card:#25222b; --ink:#efeaf5; --sub:#bcb3c9; --muted:#978da6;
-  --line:#8e859b; --brand:#a996f2; --brand-2:#7c6ce0; --brand-soft:#322c44; --brand-on:#1b1920;
-  --amber:#dba85e; --amber-soft:#3d3122; --green:#6fbc94; --green-soft:#22382f;
-  --pink:#cb8bae; --pink-soft:#3c2836; --danger:#d27d8d;
-  --shadow:4px 5px 0 rgba(150,138,170,.22); --shadow-h:7px 9px 0 rgba(169,150,242,.34);
+  --bg:#ffffff; --surface:#ffffff; --hover:#f6f8fa;
+  --text:#1f2328; --muted:#59636e; --border:#d1d9e0;
+  --link:#0969da; --btn-bg:#f6f8fa; --btn-hover:#eef1f4;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--ink);background-color:var(--bg);
-  background-image:radial-gradient(rgba(124,108,224,.13) .9px,transparent .9px);background-size:20px 20px;
-  font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;line-height:1.65}
-:root[data-theme="dark"] body{background-image:radial-gradient(rgba(167,157,182,.24) .8px,transparent .8px)}
-.wrap{max-width:1080px;margin:auto;padding:28px 20px 64px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:26px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:48px;height:48px;display:grid;place-items:center;background:var(--amber);border:2.5px solid var(--line);
-  border-radius:15px 12px 17px 11px;box-shadow:3px 4px 0 var(--line);transform:rotate(-4deg)}
-.brand-mark svg{width:28px;height:28px;transform:rotate(4deg)}
-.brand h1{margin:0;font-size:24px;letter-spacing:-.02em}
-.brand p{margin:0;font-size:13px;color:var(--sub)}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;min-height:44px;border:2.5px solid var(--line);
-  border-radius:13px 11px 14px 10px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;
-  text-decoration:none;cursor:pointer;box-shadow:3px 4px 0 var(--line);transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 6px 0 var(--line)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 2px 0 var(--line)}
-.btn:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px}
-.btn.primary{background:var(--brand);color:var(--brand-on)}
-.hero{background:var(--card);border:2.5px solid var(--line);border-radius:20px 16px 22px 17px;
-  box-shadow:var(--shadow);padding:28px 30px;margin-bottom:28px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-26px;top:-26px;width:130px;height:130px;border-radius:50%;
-  background:var(--brand-soft);border:2px dashed var(--brand);opacity:.8}
-.hero-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--amber-soft);
-  border:2px solid var(--line);font-size:12px;font-weight:700;transform:rotate(-1.5deg)}
-.hero h2{margin:14px 0 8px;font-size:clamp(24px,4vw,34px);line-height:1.25}
-.hero p{margin:0;max-width:680px;color:var(--sub);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border:2px solid var(--line);
-  border-radius:10px 12px 9px 11px;background:var(--brand-soft);font-size:12px;font-weight:600}
-.chip.g{background:var(--green-soft)}.chip.a{background:var(--amber-soft)}.chip.p{background:var(--pink-soft)}
-.sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}
-.sec-head .n{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;background:var(--brand);
-  color:var(--brand-on);border:2px solid var(--line);border-radius:9px 7px 10px 8px;font-size:13px;font-weight:800}
-.sec-head h3{margin:0;font-size:19px}
-.sec-head small{color:var(--muted);font-size:12px;margin-left:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.spec-card{background:var(--card);border:2.5px solid var(--line);border-radius:18px 15px 19px 14px;
-  box-shadow:var(--shadow);overflow:hidden;transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
-.spec-card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:var(--shadow-h)}
-.cover{aspect-ratio:16/9;overflow:hidden;border-bottom:2.5px solid var(--line);background:var(--brand-soft);position:relative}
-.cover img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
-.cover .badge{position:absolute;left:14px;top:14px;padding:4px 10px;background:var(--amber);border:2px solid var(--line);
-  border-radius:9px 7px 10px 8px;font-size:12px;font-weight:800;box-shadow:2px 3px 0 var(--line);white-space:nowrap}
-.card-body{padding:18px 20px 20px}
-.card-body h4{margin:0 0 6px;font-size:20px}
-.card-body .sub{margin:0 0 12px;color:var(--sub);font-size:13px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.tag{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--brand-soft);border:1.5px solid var(--line);font-weight:600}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.card-foot .ver{font-size:12px;color:var(--muted)}
-.placeholder{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;
-  min-height:240px;padding:24px;border:2.5px dashed var(--line);border-radius:18px 15px 19px 14px;
-  background:color-mix(in srgb,var(--card) 60%,transparent);color:var(--sub)}
-.placeholder svg{width:34px;height:34px;opacity:.7}
-.placeholder b{color:var(--ink);font-size:15px}
-.placeholder span{font-size:12px;max-width:240px}
-.guide{margin-top:34px;background:var(--card);border:2.5px solid var(--line);border-radius:18px 15px 19px 14px;
-  box-shadow:var(--shadow);padding:22px 24px}
-.guide h3{margin:0 0 10px;font-size:17px}
-.guide ol{margin:0;padding-left:20px;color:var(--sub);font-size:14px}
-.guide li{margin:6px 0}
-.guide code{background:var(--brand-soft);padding:2px 6px;border-radius:6px;font-size:12px;color:var(--ink)}
-footer{margin-top:30px;text-align:center;color:var(--muted);font-size:12px}
-footer a{color:var(--brand);text-decoration:none}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px; line-height:1.6;
+}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 64px}
+header h1{margin:0 0 6px;font-size:24px;font-weight:600;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--border);margin:24px 0}
+h2{margin:0 0 14px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+h2 span{font-size:12px;font-weight:400;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:12px}
+.item{
+  display:flex;align-items:center;gap:16px;padding:14px;
+  border:1px solid var(--border);border-radius:8px;background:var(--surface);
+  transition:background-color .15s ease;
+}
+.item:hover{background:var(--hover)}
+.thumb{
+  width:160px;height:90px;flex-shrink:0;overflow:hidden;
+  border:1px solid var(--border);border-radius:6px;background:var(--hover);
+}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.body{flex:1;min-width:0}
+.title{margin:0 0 4px;font-size:16px;font-weight:600}
+.title a{color:var(--link);text-decoration:none}
+.title a:hover{text-decoration:underline}
+.desc{margin:0 0 6px;color:var(--muted);font-size:13px}
+.meta{margin:0;color:var(--muted);font-size:12px}
+.action{
+  flex-shrink:0;padding:7px 13px;border:1px solid var(--border);border-radius:6px;
+  background:var(--btn-bg);color:var(--text);font:inherit;font-size:13px;text-decoration:none;
+  transition:background-color .15s ease;
+}
+.action:hover{background:var(--btn-hover);text-decoration:none}
+.action:focus-visible,.title a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.note{margin-top:16px;color:var(--muted);font-size:13px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+footer a{color:var(--link);text-decoration:none}
 footer a:hover{text-decoration:underline}
-@media(max-width:620px){.wrap{padding:18px 14px 48px}.hero{padding:22px 18px}.card-body{padding:16px}.sec-head small{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){
+  .wrap{padding:28px 16px 48px}
+  .item{align-items:flex-start;flex-wrap:wrap}
+  .thumb{width:100%;height:140px}
+  .action{margin-left:auto}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2.6 14.4 8.3 20.5 9.1 16 13.3 17.3 19.3 12 16.2 6.7 19.3 8 13.3 3.5 9.1 9.6 8.3Z"/>
-          <path d="M12.4 3.2 14.7 8.6 20.2 9.5" opacity=".45" stroke-width=".9"/>
-        </svg>
-      </div>
-      <div><h1>手绘 UI 规范库</h1><p>Sketch UI Spec · 可直接给团队和 AI 看的组件与动效参考</p></div>
-    </div>
-    <button class="btn" id="themeBtn" type="button" aria-label="切换深浅主题"><span id="themeIco">☾</span><span id="themeTxt">深色模式</span></button>
-  </div>
+  <header>
+    <h1>UI 规范库</h1>
+    <p>各类 UI 风格与组件的规范演示页，单文件、可直接打开查看。</p>
+  </header>
 
-  <section class="hero">
-    <span class="hero-tag">✎ 开源 · 单文件 · 零外部依赖</span>
-    <h2>把「好看的手绘感」写成可复刻的规范</h2>
-    <p>这里收录作者持续整理的手绘风格 UI 规范演示页。每套规范都是可单独打开的单文件 HTML：内置设计变量、组件状态矩阵、交互动效、可复制 CSS 包与面向 AI 的交接手册，打开即看、复制即用。</p>
-    <div class="chips">
-      <span class="chip">✿ 内联手绘 SVG 图标</span>
-      <span class="chip g">✓ 浅 / 深双主题</span>
-      <span class="chip a">✦ 弹性微动效</span>
-      <span class="chip p">⧉ 一键复制 CSS 包</span>
-    </div>
-  </section>
+  <hr>
 
-  <div class="sec-head"><span class="n">01</span><h3>已发布规范</h3><small id="countTxt">共 1 套</small></div>
-  <div class="grid">
-    <article class="spec-card">
-      <a class="cover" href="demos/handdrawn-cute/index.html" aria-label="打开手绘可爱风 UI 组件库与设计系统">
-        <img src="docs/screenshots/overview.png" alt="手绘可爱风 UI 规范概览">
-        <span class="badge">v2.8 · 交接版</span>
+  <h2>已发布规范 <span>共 1 套</span></h2>
+  <div class="list">
+    <article class="item">
+      <a class="thumb" href="demos/handdrawn-cute/index.html" aria-label="查看手绘可爱风 UI 规范">
+        <img src="docs/screenshots/overview.png" alt="手绘可爱风 UI 规范预览">
       </a>
-      <div class="card-body">
-        <h4>手绘可爱风 · UI 组件库与设计系统</h4>
-        <p class="sub">手剪贴纸、2.5px 墨描边、点阵纸纹与弹性微动效。从设计变量到交接手册的完整参考页。</p>
-        <div class="tags">
-          <span class="tag">17 个章节</span><span class="tag">25 枚手绘图标</span><span class="tag">8 个 CSS 导出包</span>
-          <span class="tag">23 个关键帧</span><span class="tag">AI Brief</span>
-        </div>
-        <div class="card-foot">
-          <span class="ver">单文件 · 零 CDN · 支持深浅主题</span>
-          <a class="btn primary" href="demos/handdrawn-cute/index.html">打开规范 →</a>
-        </div>
+      <div class="body">
+        <h3 class="title"><a href="demos/handdrawn-cute/index.html">手绘可爱风 · UI 组件库与设计系统</a></h3>
+        <p class="desc">设计变量、组件状态、交互动效、可复制 CSS 包与交接手册的完整参考页。</p>
+        <p class="meta">v2.8 · 单文件 HTML · 零外部依赖 · 浅色 / 深色</p>
       </div>
+      <a class="action" href="demos/handdrawn-cute/index.html">查看规范</a>
     </article>
   </div>
 
-  <div class="sec-head" style="margin-top:32px"><span class="n">02</span><h3>持续扩充中</h3><small>后续按同一结构加入</small></div>
-  <div class="grid">
-    <div class="placeholder">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><path d="M12.5 5.6 13.4 7.8" opacity=".5"/></svg>
-      <b>下一套 UI 规范演示页</b>
-      <span>新规范会放在 demos/ 独立目录，并在这里登记入口，历史链接保持不变。</span>
-    </div>
-    <div class="placeholder">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 9h17M8 14h8"/></svg>
-      <b>组件与动效对照集</b>
-      <span>不同风格之间的组件、交互契约与实现效果横向对照。</span>
-    </div>
-  </div>
+  <p class="note">更多 UI 规范演示页会陆续添加到此列表。</p>
 
-  <section class="guide">
-    <h3>怎么用这份规范</h3>
-    <ol>
-      <li><b>自己随时看</b>：打开本仓库的 GitHub Pages 链接，或直接点 <code>demos/handdrawn-cute/index.html</code>。</li>
-      <li><b>交给团队 / AI 复刻</b>：把对应规范页发给设计师、前端或任意 AI，页面顶部有机器可读 Brief，末尾有组件索引、交互契约与验收清单。</li>
-      <li><b>取用样式</b>：在规范页 §16 一键复制完整包、分层包或精简基础包，全部变量化、零外部依赖。</li>
-      <li><b>新增一套规范</b>：在 <code>demos/&lt;规范名&gt;/index.html</code> 放单文件，再更新本页卡片与 <code>README.md</code> 清单即可。</li>
-    </ol>
-  </section>
-
-  <footer>封面预览：<a href="docs/screenshots/icons.png">手绘图标画廊</a> · <a href="docs/screenshots/dark-stars.png">深色星级</a> · <a href="docs/screenshots/feed.png">信息流</a> ｜ MIT License</footer>
+  <footer>
+    仓库：<a href="https://github.com/junlifun/sketch-ui-spec">junlifun/sketch-ui-spec</a> ·
+    <a href="README.md">使用说明</a> · MIT License
+  </footer>
 </div>
-<script>
-(function(){
-  var key='sketch-theme', btn=document.getElementById('themeBtn'), ico=document.getElementById('themeIco'), txt=document.getElementById('themeTxt');
-  function apply(t){
-    document.documentElement.setAttribute('data-theme',t);
-    ico.textContent=t==='dark'?'☀':'☾';
-    txt.textContent=t==='dark'?'浅色模式':'深色模式';
-    btn.setAttribute('aria-pressed',t==='dark'?'true':'false');
-  }
-  var saved='light';
-  try{saved=localStorage.getItem(key)||'light';}catch(e){}
-  apply(saved);
-  btn.addEventListener('click',function(){
-    var now=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-    apply(now);
-    try{localStorage.setItem(key,now);}catch(e){}
-  });
-})();
-</script>
 </body>
 </html>
